@@ -128,6 +128,93 @@ footer{color:#89968a}
  .lower{grid-template-columns:1fr}
 }
 
+
+/* Reference-led pixel art room: restore the rich, unified game scene */
+:root{--ink:#f7e8d8;--muted:#c9b5b5;--gold:#e9bd91}
+body{background:#171329;color:#f4e6d8}
+#app{background:#21172e;color:#f4e6d8}
+header{background:#241a30;border-bottom:2px solid #8e6270;color:#f4e6d8}
+.brand h1{color:#f6e3cf}.brand small,.top-note{color:#c6a8ae}
+.seal{border-color:#d5a9a0;color:#f0c8ae}
+main{max-width:1440px}
+.season{background:#39283c;color:#ead5c4;border:2px solid #a77b75;border-radius:0}
+.season.active,.season:hover{background:#e4c19c;color:#3c2939;border-color:#f3d7b1;box-shadow:0 0 14px #eac59c44}
+.house{min-height:660px;border:3px solid #9b6b70;border-radius:2px;background:
+ radial-gradient(ellipse at 50% 85%,#e58d4a36,transparent 28%),
+ repeating-linear-gradient(90deg,#38263b 0 70px,#412a40 71px 73px),
+ linear-gradient(#30233d,#211b31);box-shadow:0 15px 45px #090714aa,inset 0 0 45px #100d1e}
+.wallpaper{display:block;opacity:.6;background:repeating-linear-gradient(0deg,transparent 0 50px,#e3b38b0b 51px 52px),repeating-linear-gradient(90deg,transparent 0 90px,#e3b38b0a 91px 92px)}
+.room-glow{display:block;background:radial-gradient(ellipse at 53% 84%,#ffb65a28,transparent 35%),linear-gradient(180deg,#1c193022,#120e2355)}
+.window{left:31%;top:8%;width:38%;height:48%;border:10px solid #79515a;border-bottom-width:13px;border-radius:48% 48% 2px 2px;background:#1d2440;box-shadow:inset 0 0 0 3px #d6a87b66,0 8px 22px #0b0818aa}
+.window:before,.window:after{background:#805660}
+.window:before{width:6px}.window:after{height:6px}
+.sky{background:linear-gradient(#20264a,#626486 78%,#9c8790)!important}
+.moon{width:39px;height:39px;background:#f6d58a;box-shadow:0 0 30px #ffe3a188}
+.moon:after{background:#283052;left:-8px;top:-5px}
+.town{height:42%;background:linear-gradient(transparent,#272b4b)}
+.town i{background:#30324e;border:2px solid #6e718b}
+.snowline{display:block;background:#e1e1e8}
+.shelf{display:block;left:1.5%;top:13%;width:25%;height:70%;border:8px solid #68434a;border-right-width:11px;background:#38283a;box-shadow:7px 10px 20px #0d0918}
+.shelf:before,.shelf:after{background:#a47761}
+.side-title{left:28%;right:27%;top:3%;text-align:center;color:#f3d9c4;font-size:clamp(20px,2.2vw,29px);text-shadow:0 2px 6px #120d1d}
+.side-title small{color:#d0aeb0}
+.desk{left:28%;width:44%;bottom:5%;height:13%;background:linear-gradient(#c09369 0 16%,#704a4a 17%);border:4px solid #c49a72;box-shadow:0 10px 20px #0c0917}
+.desk:before,.desk:after{height:60px;background:#684548;width:10px}
+.fireplace{display:block;right:28%;bottom:17%;width:17%;height:31%;background:#5b3943;border:7px solid #a87960;box-shadow:inset 0 0 0 3px #e2b17e,0 0 28px #f4a34a33}
+.fireplace:before{background:radial-gradient(ellipse at 50% 90%,#fff0a5,#ff9b42 42%,#a93d35 72%,transparent 73%)}
+.lamp{display:block;left:27%;bottom:19%;filter:drop-shadow(0 0 17px #ffcb77)}
+.plant{display:block;right:25%;bottom:17%}
+.sprite{left:35%;bottom:16%;transform:scale(1.18);transform-origin:bottom}
+.sprite .hair{background:#39253b;border-color:#21182c}
+.sprite .dress{background:#c49aa7}
+.cat{display:block;left:48%;bottom:15%;font-size:39px;color:#d99e80}
+.left-menu{left:3%;bottom:5%;display:flex;flex-direction:column;gap:7px}
+.menu-btn{width:170px;text-align:left;background:linear-gradient(90deg,#f2dfc5,#dfc09e);color:#4a3440;border:2px solid #a47766;box-shadow:3px 4px 0 #160f22;padding:9px 12px;font-size:12px;letter-spacing:1px}
+.menu-btn:hover{transform:translateX(4px);background:#fff0d7}
+.right-panel{right:2.5%;top:7%;bottom:auto;width:22%;gap:10px}
+.parchment{background:linear-gradient(135deg,#f4e4ce,#e5c9ad);color:#513940;border:3px double #a77b68;box-shadow:4px 5px 0 #120d1e88;padding:12px 14px}
+.parchment h3{color:#5d3e49}.parchment p{color:#75565b}
+.player-info b{color:#533b46}.player-info small{color:#8a6870}.player-controls button{color:#563846}
+.vinyl{background:repeating-radial-gradient(circle,#171522 0 2px,#463447 3px 4px)}
+.volume{accent-color:#95636d}
+.particles .particle{color:#fff0dc!important;text-shadow:0 0 5px #fff}
+.counter{color:#d3b5a7}
+.panel{background:#2c223b;border:1px solid #936c76;color:#f1dfd1}
+.panel h2{color:#f0d2b4}.sub{color:#bda1a6}
+.bookshelf{background:linear-gradient(#4a3442,#352638);border-bottom:10px solid #a47761;box-shadow:inset 0 -4px #d0a47a}
+.searchrow input,.journal{background:#1d192c;border:1px solid #9d7781;color:#f5e8d9}
+.action{background:#4a3445;color:#f2dfcf;border:1px solid #b18a83}
+.action:hover{background:#70505b}
+.poem-item{border-color:#ffffff20}.poem-item button{color:#e6c39b}
+footer{color:#b59fa8}
+@media(max-width:850px){
+ .house{min-height:780px}.window{left:29%;width:43%;height:39%;top:8%}
+ .shelf{left:1%;top:15%;width:25%;height:57%}
+ .side-title{left:27%;right:25%;top:3%}
+ .fireplace{right:7%;bottom:35%;height:23%;width:18%}
+ .desk{bottom:25%;left:28%;width:48%;height:10%}
+ .sprite{bottom:26%;left:35%}.cat{bottom:25%}.lamp{bottom:29%}.plant{bottom:28%}
+ .left-menu{bottom:4%;left:2%;width:45%;display:flex}
+ .menu-btn{width:100%;padding:7px 8px;font-size:10px}
+ .right-panel{top:auto;bottom:4%;right:2%;width:49%;gap:6px}
+ .parchment{padding:8px}.parchment p{font-size:10px;line-height:1.6}
+}
+@media(max-width:520px){
+ .house{min-height:760px}.window{left:28%;top:10%;width:45%;height:35%;border-width:7px}
+ .shelf{left:1%;top:19%;width:25%;height:49%;border-width:5px}
+ .side-title{left:27%;right:25%;font-size:18px}
+ .fireplace{right:5%;bottom:38%;width:20%;height:19%;border-width:5px}
+ .desk{bottom:27%;left:28%;height:9%;width:46%}
+ .sprite{left:32%;bottom:28%;transform:scale(.85)}.cat{left:47%;bottom:27%;font-size:30px}
+ .lamp{left:27%;bottom:30%;transform:scale(.8)}.plant{right:25%;bottom:30%;transform:scale(.8)}
+ .left-menu{left:2%;bottom:3%;width:43%;gap:5px}.menu-btn{padding:7px 5px;font-size:9px;min-width:0}
+ .right-panel{right:2%;bottom:3%;width:51%}
+ .parchment h3{font-size:13px}.player{gap:5px}.vinyl{width:28px;height:28px}
+ .player-info b{font-size:9px}.player-info small{font-size:8px}
+ .player-controls button{font-size:14px}
+ .lower{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 <body><div id="app" class="season-winter">
