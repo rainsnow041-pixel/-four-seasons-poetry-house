@@ -1,290 +1,122 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#201c35"><title>四时诗屋 · A little house of poems</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#241b35"><title>四时诗屋 · Poetry House</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
-:root{--ink:#f5e9d8;--muted:#c4b6b5;--gold:#e9bd7b;--paper:#f3e4c9;--wood:#69433d;--night:#201c35;--night2:#302849;--accent:#d9a5a0;--glow:#ffd99a}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#171528;color:var(--ink);font-family:'Noto Serif SC',serif;min-height:100vh}
-button,input,textarea{font:inherit}button{cursor:pointer}
-#app{min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#49405e 0,#27223d 42%,#171528 100%);overflow:hidden;position:relative}
-header{height:78px;padding:15px clamp(18px,5vw,70px);display:flex;align-items:center;justify-content:space-between;position:relative;z-index:5;border-bottom:1px solid #ffffff18;background:#17152855;backdrop-filter:blur(10px)}
-.brand{display:flex;align-items:center;gap:14px}.seal{width:43px;height:43px;border:1px solid #d9b68d;border-radius:50%;display:grid;place-items:center;color:#f0c991;font-family:'Ma Shan Zheng';font-size:23px;box-shadow:0 0 22px #e9bd7b30}.brand h1{font-family:'Ma Shan Zheng';font-size:25px;font-weight:400;margin:0;letter-spacing:3px}.brand small{display:block;font:italic 11px 'Playfair Display';letter-spacing:2px;color:#c9b5b0;margin-top:1px}
-.top-note{font-size:12px;color:#c9b9b1;letter-spacing:2px}
-main{max-width:1440px;margin:auto;padding:25px clamp(14px,3vw,42px) 50px;position:relative}
-.seasonbar{display:flex;gap:9px;justify-content:center;margin:0 auto 20px;position:relative;z-index:4}.season{border:1px solid #c5a58a66;background:#302943b8;color:#ddcbb9;padding:8px 19px;border-radius:3px;letter-spacing:3px;font-size:13px;transition:.3s}.season:hover,.season.active{background:#e5c49b;color:#382a35;box-shadow:0 0 24px #e5c49b40}
-.house{position:relative;min-height:670px;border:1px solid #c9a87b66;border-radius:8px;background:linear-gradient(90deg,#33283b 0%,#3a2d3b 21%,#33283b 22%,#29243b 78%,#30253b 100%);box-shadow:0 24px 70px #090817a8,inset 0 0 60px #0c0a1d88;overflow:hidden}
-.room-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 52% 78%,#f4a85b25,transparent 40%),linear-gradient(180deg,#25223a30,#120f2355);pointer-events:none}
-.wallpaper{position:absolute;inset:0;background-image:linear-gradient(90deg,transparent 0 4%,#d0a77c12 4.1% 4.3%,transparent 4.4% 96%,#d0a77c12 96.1% 96.3%,transparent 96.4%),repeating-linear-gradient(0deg,transparent 0 72px,#d6b48b0b 73px,#d6b48b0b 74px);opacity:.7}
-.window{position:absolute;left:34%;top:5%;width:36%;height:52%;border:12px solid #6e4948;border-bottom-width:17px;border-radius:48% 48% 3px 3px;background:#18223d;box-shadow:inset 0 0 0 4px #d0a77c55,0 12px 25px #0c0a1c88;overflow:hidden}
-.window:before,.window:after{content:"";position:absolute;background:#98715d;z-index:2}.window:before{width:8px;height:100%;left:50%;transform:translateX(-50%)}.window:after{height:7px;width:100%;top:55%}
-.sky{position:absolute;inset:0;background:linear-gradient(#202c4d,#64708a 70%,#a0a0a0)}.moon{position:absolute;right:18%;top:12%;width:42px;height:42px;border-radius:50%;background:#ffe5a6;box-shadow:0 0 25px #ffe5a688}.moon:after{content:"";position:absolute;left:-10px;top:-6px;width:40px;height:40px;border-radius:50%;background:#26314e}
-.town{position:absolute;bottom:0;left:0;right:0;height:42%;background:linear-gradient(180deg,transparent,#28314a)}.town i{position:absolute;bottom:0;width:18%;height:85%;background:#26304a;border:2px solid #65708a;clip-path:polygon(50% 0,100% 22%,100% 100%,0 100%,0 22%)}.town i:nth-child(1){left:4%;height:70%}.town i:nth-child(2){left:28%;height:95%}.town i:nth-child(3){left:72%;height:80%}.town i:nth-child(4){left:88%;height:60%}
-.snowline{position:absolute;bottom:0;left:0;right:0;height:13%;background:#e2e8ed;clip-path:polygon(0 35%,20% 15%,40% 38%,62% 8%,82% 35%,100% 15%,100% 100%,0 100%);opacity:.9}
-.shelf{position:absolute;left:2%;top:13%;width:26%;height:70%;border:8px solid #765044;border-right-width:12px;background:#432f36;box-shadow:8px 12px 20px #100d20}.shelf:before,.shelf:after{content:"";position:absolute;left:-8px;right:-12px;height:9px;background:#9b7054;box-shadow:0 3px 6px #0b0818}.shelf:before{top:31%}.shelf:after{top:64%}
-.books{position:absolute;inset:4px;display:grid;grid-template-rows:repeat(3,1fr);gap:9px;padding:3px}.bookrow{display:flex;align-items:end;gap:3px;border-bottom:7px solid #9b7054;padding:0 5px 2px}.spine{height:80%;width:12%;border-radius:2px 2px 0 0;background:var(--c);border:1px solid #e8c89b77;box-shadow:inset 3px 0 #ffffff25;position:relative}.spine:after{content:"";position:absolute;left:3px;right:3px;top:12%;height:2px;background:#f5d9a566}.spine:nth-child(2n){height:91%}.spine:nth-child(3n){height:68%}
-.desk{position:absolute;bottom:5%;left:29%;width:43%;height:15%;background:linear-gradient(#a67858 0 18%,#63413c 19% 100%);border:4px solid #b28662;box-shadow:0 12px 20px #0c0917}.desk:before,.desk:after{content:"";position:absolute;top:100%;width:13px;height:75px;background:#563b3a}.desk:before{left:8%}.desk:after{right:8%}
-.fireplace{position:absolute;right:8%;bottom:16%;width:18%;height:33%;background:#624144;border:8px solid #987057;box-shadow:inset 0 0 0 4px #d1a578,0 0 30px #f6a14c30}.fireplace:before{content:"";position:absolute;left:18%;right:18%;bottom:0;height:52%;background:radial-gradient(ellipse at 50% 90%,#fff0a2,#ff9b42 40%,#a93d35 72%,transparent 73%);filter:drop-shadow(0 0 13px #ff9a40)}
-.lamp{position:absolute;left:28%;bottom:20%;width:55px;height:75px;background:linear-gradient(90deg,#b98758,#f5d69c,#a66d4c);clip-path:polygon(40% 0,60% 0,100% 56%,75% 56%,75% 100%,25% 100%,25% 56%,0 56%);filter:drop-shadow(0 0 20px #ffcb77)}
-.plant{position:absolute;right:28%;bottom:18%;font-size:0;width:48px;height:74px;border-bottom:8px solid #875c4b}.plant:before{content:"";position:absolute;bottom:8px;left:21px;width:6px;height:56px;background:#567b62;transform:rotate(4deg)}.plant:after{content:"";position:absolute;left:0;top:2px;width:48px;height:45px;background:radial-gradient(ellipse at 20% 70%,#81a779 0 18%,transparent 19%),radial-gradient(ellipse at 75% 40%,#a5b77b 0 18%,transparent 19%),radial-gradient(ellipse at 40% 15%,#71966d 0 18%,transparent 19%)}
-.cat{position:absolute;bottom:16%;left:46%;font-size:44px;filter:drop-shadow(0 5px 2px #111);z-index:2}
-.sprite{position:absolute;left:35%;bottom:17%;width:70px;height:115px;z-index:3;animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 7px 3px #100b20)}.sprite .hair{position:absolute;top:0;left:13px;width:45px;height:35px;background:#34243a;border:3px solid #1b172a;border-radius:45% 45% 30% 30%}.sprite .face{position:absolute;top:17px;left:18px;width:35px;height:31px;background:#f0c5a7;border:2px solid #422d37;border-radius:35%}.sprite .face:before{content:"";position:absolute;top:13px;left:8px;width:4px;height:5px;background:#39273a;box-shadow:14px 0 #39273a}.sprite .dress{position:absolute;top:45px;left:8px;width:55px;height:56px;background:#d7a8b1;border:3px solid #493343;clip-path:polygon(30% 0,70% 0,100% 100%,0 100%)}.sprite .bow{position:absolute;top:2px;left:3px;width:14px;height:12px;background:#e9b3bf;clip-path:polygon(0 0,100% 50%,0 100%,40% 50%,0 0);filter:drop-shadow(1px 1px #38233c)}
-.side-title{position:absolute;top:7%;left:31%;color:#f4dfc8;font-family:'Ma Shan Zheng';font-size:clamp(20px,2vw,31px);text-shadow:0 2px 5px #21172a}.side-title small{display:block;font:italic 12px 'Playfair Display';letter-spacing:3px;color:#d6b9a8;margin-top:5px}
-.left-menu{position:absolute;left:3%;bottom:7%;display:flex;flex-direction:column;gap:8px;z-index:4}.menu-btn{width:180px;text-align:left;padding:10px 13px;background:linear-gradient(90deg,#f1dfc2,#d8b99a);color:#49333b;border:2px solid #9c705a;box-shadow:3px 4px 0 #211729;border-radius:3px;font-size:13px;letter-spacing:2px;transition:.2s}.menu-btn:hover{transform:translateX(5px);background:#fff0d6}
-.right-panel{position:absolute;right:2.5%;top:8%;width:22%;display:flex;flex-direction:column;gap:12px;z-index:4}.parchment{background:linear-gradient(135deg,#f4e6cf,#dfc5a8);color:#513a40;border:3px double #a97d63;padding:14px 16px;box-shadow:4px 6px 0 #17122677;position:relative}.parchment h3{font:18px 'Ma Shan Zheng';margin:0 0 8px;letter-spacing:2px}.parchment p{font-size:12px;line-height:1.9;margin:5px 0;color:#75565a}.signature{text-align:right;font:italic 12px 'Playfair Display';margin-top:8px}
-.player{display:flex;align-items:center;gap:10px}.vinyl{width:42px;height:42px;border-radius:50%;background:repeating-radial-gradient(circle,#171522 0 2px,#3b3042 3px 4px);display:grid;place-items:center;flex:none;animation:spin 7s linear infinite;animation-play-state:paused}.vinyl:after{content:"";width:11px;height:11px;border-radius:50%;background:#d9b58d;border:2px solid #71515a}.playing .vinyl{animation-play-state:running}.player-info{flex:1}.player-info b{font-size:12px}.player-info small{display:block;color:#87666a;font-size:10px}.player-controls{display:flex;gap:7px;align-items:center}.player-controls button{border:0;background:transparent;color:#5b3b44;font-size:18px}.volume{width:100%;accent-color:#9a665c;height:4px;margin-top:8px}
-.mini-note{font-size:11px!important}.counter{position:absolute;bottom:12px;right:18px;font:italic 11px 'Playfair Display';color:#d7bdab;z-index:3}
-.particles{position:absolute;inset:0;pointer-events:none;overflow:hidden}.particle{position:absolute;top:-25px;color:#fff4dc;opacity:.8;animation:fall linear infinite;text-shadow:0 0 6px #fff}.particle:nth-child(odd){color:#f4c6cb}.season-spring .particle{color:#f5b5c9}.season-summer .particle{color:#d6edaa}.season-autumn .particle{color:#e5a05d}.season-winter .particle{color:#eaf2ff}
-@keyframes fall{to{transform:translate3d(50px,740px,0) rotate(360deg);opacity:.1}}@keyframes bob{50%{transform:translateY(-5px)}}@keyframes spin{to{transform:rotate(360deg)}}
-.lower{display:grid;grid-template-columns:1.3fr .7fr;gap:18px;margin-top:20px}.panel{background:#29243dbb;border:1px solid #c7a47c55;padding:20px;border-radius:5px;box-shadow:0 10px 30px #0d0b1d66}.panel h2{font:22px 'Ma Shan Zheng';font-weight:400;margin:0 0 5px;color:#f0d7b7}.sub{font:italic 11px 'Playfair Display';color:#b8a4a4;letter-spacing:2px;margin-bottom:16px}
-.bookshelf{display:flex;gap:9px;align-items:end;min-height:155px;padding:12px 12px 0;background:linear-gradient(#493640,#392b36);border-bottom:12px solid #9a7055;box-shadow:inset 0 -4px #c09268;overflow-x:auto}.book{width:64px;height:128px;flex:none;border:1px solid #e7c79a88;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#0003,transparent 30%,#fff2 50%,transparent 75%),var(--book);color:#f6e6cf;writing-mode:vertical-rl;text-align:center;padding:12px 0;font-size:13px;letter-spacing:3px;box-shadow:3px 0 4px #100c18;transition:.25s;position:relative}.book:before{content:"";position:absolute;left:5px;right:5px;top:7px;height:2px;background:#f3d7a777}.book:hover{transform:translateY(-12px) rotate(-2deg);filter:brightness(1.2)}.book small{font:10px 'Playfair Display';letter-spacing:1px;margin-top:8px}
-.searchrow{display:flex;gap:8px;margin-top:15px}.searchrow input{min-width:0;flex:1;background:#19172a;border:1px solid #c5a47b66;color:#f3e6d6;padding:10px 12px;border-radius:3px;font-size:12px}.action{border:1px solid #c7a47c88;background:#4a3945;color:#f2dfc9;padding:9px 13px;border-radius:3px;font-size:12px}.action:hover{background:#72515a}.poem-list{display:grid;gap:8px}.poem-item{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #ffffff17;padding:9px 0;font-size:13px}.poem-item button{border:0;background:none;color:#e7c99f;font-size:12px}
-footer{text-align:center;color:#9b8d9c;font-size:11px;letter-spacing:2px;padding:25px 10px}
-.modal{position:fixed;inset:0;background:#0d0b1dcc;backdrop-filter:blur(8px);z-index:20;display:none;place-items:center;padding:18px}.modal.open{display:grid}.paper{width:min(700px,100%);max-height:88vh;overflow:auto;background:#f2e5d1;color:#49383b;padding:clamp(22px,5vw,48px);border:8px double #b28a69;box-shadow:0 20px 80px #0009;position:relative}.paper h2{font:32px 'Ma Shan Zheng';font-weight:400;margin:0 0 8px}.paper .english{font:italic 15px 'Playfair Display';color:#9a6f68}.paper .poemtext{white-space:pre-line;font-size:17px;line-height:2.2;margin:25px 0}.paper .translation{border-top:1px solid #b99b83;padding-top:15px;font-size:13px;line-height:2;color:#75595b}.close{position:absolute;right:15px;top:12px;border:0;background:none;font-size:24px;color:#72545a}.paper-actions{display:flex;gap:9px;flex-wrap:wrap}.lettergrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.letter{background:#f1dfc7;color:#573f42;border:1px solid #b88d70;padding:14px;text-align:left}.letter b{font-family:'Ma Shan Zheng';font-size:17px;font-weight:400}.letter small{display:block;margin-top:5px;color:#8a6969}
-textarea.journal{width:100%;min-height:125px;background:#1c192d;border:1px solid #c7a47c66;color:#f5e8d6;padding:12px;resize:vertical}.saved{color:#d5bd91;font-size:11px}
-@media(max-width:850px){.house{min-height:780px}.window{left:30%;width:42%;height:39%}.shelf{width:26%;height:57%;top:16%}.side-title{left:30%;top:4%}.right-panel{top:auto;bottom:4%;right:3%;width:44%;gap:7px}.left-menu{bottom:4%;left:3%}.menu-btn{width:150px;padding:8px;font-size:11px}.fireplace{right:8%;bottom:35%;height:24%}.desk{bottom:25%;left:28%;width:48%}.sprite{bottom:26%;left:35%;transform:scale(.85);transform-origin:bottom}.cat{bottom:25%}.lamp{bottom:29%}.plant{bottom:28%}.counter{bottom:8px}.lower{grid-template-columns:1fr}.parchment{padding:10px}.parchment p{font-size:11px}.parchment h3{font-size:16px}}
-@media(max-width:520px){header{height:68px}.brand h1{font-size:21px}.top-note{display:none}main{padding:15px 10px 30px}.seasonbar{gap:5px}.season{padding:7px 12px;font-size:11px}.house{min-height:760px}.window{left:30%;top:10%;width:43%;height:34%;border-width:8px}.shelf{left:2%;top:20%;width:25%;height:48%;border-width:5px}.side-title{left:30%;font-size:20px}.left-menu{left:3%;bottom:4%;gap:5px}.menu-btn{width:124px;padding:7px 8px;font-size:10px;letter-spacing:1px}.right-panel{right:2%;bottom:3%;width:49%}.parchment{padding:8px}.parchment h3{font-size:14px}.parchment p{font-size:10px;line-height:1.6}.player{gap:6px}.vinyl{width:30px;height:30px}.player-info b{font-size:10px}.player-controls button{font-size:15px}.fireplace{right:5%;bottom:38%;width:20%;height:19%;border-width:5px}.desk{bottom:27%;left:28%;height:11%;width:46%}.sprite{left:32%;bottom:28%;transform:scale(.7);transform-origin:bottom}.cat{left:47%;bottom:27%;font-size:30px}.lamp{left:27%;bottom:30%;transform:scale(.8)}.plant{right:25%;bottom:30%;transform:scale(.8)}.counter{font-size:9px}.lower{gap:12px}.panel{padding:14px}.book{width:53px;height:115px;font-size:11px}.lettergrid{grid-template-columns:1fr}}
-
-/* --- Quiet pixel-house redesign --- */
-:root{--ink:#35413d;--muted:#78847c;--gold:#c4a77b;--night:#e9eee7;--night2:#dce6df}
-body{background:#e9eee7;color:#35413d}
-#app{background:linear-gradient(180deg,#e8eee8 0%,#f4f1e8 100%);color:#35413d}
-header{height:72px;background:#f4f1e8;border:0;border-bottom:1px solid #cbd4c9;backdrop-filter:none}
-.seal{border-color:#9eae9f;color:#687f70;box-shadow:none}
-.brand h1{color:#394a42;font-size:23px}
-.brand small,.top-note{color:#849187}
-main{max-width:1180px;padding-top:22px}
-.seasonbar{margin-bottom:14px}
-.season{background:transparent;border:1px solid #b8c5b9;color:#627268;border-radius:2px}
-.season:hover,.season.active{background:#718b7b;color:#fff;border-color:#718b7b;box-shadow:none}
-.house{min-height:570px;border:1px solid #d5ddd2;border-radius:3px;background:linear-gradient(180deg,#dce9e4 0%,#eef0e4 68%,#dce4d4 100%);box-shadow:0 12px 35px #53685b16}
-.wallpaper,.room-glow{display:none}
-.window{left:23%;top:10%;width:54%;height:56%;border:5px solid #8b9b8b;border-bottom-width:7px;border-radius:2px;background:#b8d0cb;box-shadow:0 7px 20px #63796b20}
-.window:before,.window:after{background:#8b9b8b;width:4px}
-.window:after{height:4px}
-.sky{background:linear-gradient(#a9c5c8,#dce6d9 75%,#c9d6bd)!important}
-.moon{width:34px;height:34px;box-shadow:0 0 20px #fff2c666}
-.moon:after{display:none}
-.town{height:28%;opacity:.65}
-.town i{background:#879e91;border:0;clip-path:polygon(50% 0,100% 30%,100% 100%,0 100%,0 30%)}
-.snowline{height:12%;opacity:.75}
-.shelf{display:none}
-.side-title{left:0;right:0;top:4%;text-align:center;color:#40544a;font-size:clamp(22px,2.5vw,30px);text-shadow:none}
-.side-title small{color:#809187;letter-spacing:3px}
-.desk{left:15%;width:70%;bottom:12%;height:10%;border:0;background:linear-gradient(#b99a78 0 12%,#96785e 13% 100%);box-shadow:0 7px 16px #45574720}
-.desk:before,.desk:after{height:35px;background:#96785e;width:8px}
-.fireplace{display:none}.lamp{display:none}.plant{display:none}
-.sprite{left:calc(50% - 35px);bottom:19%;transform:scale(1.25);transform-origin:bottom;image-rendering:pixelated;filter:drop-shadow(0 5px 2px #43554825)}
-.sprite .hair{background:#493b42;border:0;border-radius:2px;width:44px;height:27px;left:13px;box-shadow:0 5px #493b42, -4px 8px #493b42, 4px 8px #493b42}
-.sprite .face{background:#f0c8a8;border:0;border-radius:2px;width:34px;height:28px;left:18px;top:17px;box-shadow:0 3px #d9a98c}
-.sprite .face:before{top:11px;left:7px;width:3px;height:4px;box-shadow:14px 0 #39273a}
-.sprite .dress{top:43px;left:9px;width:52px;height:48px;background:#78958a;border:0;clip-path:polygon(24% 0,76% 0,100% 100%,0 100%)}
-.sprite .bow{background:#c98e91}
-.cat{display:none}
-.left-menu{left:4%;bottom:4%;flex-direction:row;flex-wrap:wrap;gap:6px}
-.menu-btn{width:auto;min-width:112px;text-align:center;background:#f6f3e9;color:#607367;border:1px solid #c4d0c3;box-shadow:none;padding:9px 12px;letter-spacing:1px}
-.menu-btn:hover{transform:translateY(-2px);background:#fff}
-.right-panel{right:4%;top:auto;bottom:4%;width:28%;gap:7px}
-.parchment{background:#f7f4e9;color:#4b5b50;border:1px solid #d1d8ca;box-shadow:0 4px 12px #4c625018;padding:10px 12px}
-.parchment h3{color:#536c5b;font-size:16px}
-.parchment p{color:#78857a;font-size:11px}
-.player-info b{color:#4b5b50}.player-info small{color:#89968a}.player-controls button{color:#627c6b}
-.vinyl{background:repeating-radial-gradient(circle,#454b47 0 2px,#707b70 3px 4px)}
-.volume{accent-color:#829b88}
-.particles .particle{color:#fff!important;text-shadow:none;opacity:.8}
-.counter{color:#829187;bottom:10px;left:0;right:0;text-align:center}
-.lower{gap:14px}
-.panel{background:#f5f2e9;border:1px solid #d5ddd2;box-shadow:0 5px 18px #53685b12;color:#45564b}
-.panel h2{color:#536c5b}
-.sub{color:#87948a}
-.bookshelf{background:#e7e9dd;border-bottom:7px solid #9c896e;box-shadow:none}
-.book{box-shadow:2px 0 3px #39483b22;border:1px solid #ffffff55}
-.searchrow input,.journal{background:#fffdf6;border:1px solid #d5ddd2;color:#435449}
-.action{background:#e8eee6;color:#526b5a;border:1px solid #c5d1c4}
-.action:hover{background:#d9e5da}
-.poem-item{border-color:#dce2d8}.poem-item button{color:#66836d}
-footer{color:#89968a}
-@media(max-width:850px){
- .house{min-height:710px}.window{left:18%;width:64%;height:43%;top:13%}
- .desk{bottom:27%;height:9%;left:9%;width:82%}
- .sprite{bottom:32%;left:calc(50% - 35px)}
- .left-menu{bottom:3%;left:3%;width:48%;display:grid;grid-template-columns:1fr 1fr}
- .menu-btn{min-width:0;width:100%;font-size:10px;padding:8px 4px}
- .right-panel{right:3%;bottom:3%;width:45%}
-}
-@media(max-width:520px){
- header{height:62px}.brand h1{font-size:20px}.brand small{font-size:9px}
- main{padding:14px 10px 28px}.house{min-height:690px}
- .window{left:13%;width:74%;top:15%;height:40%}
- .side-title{top:5%;font-size:21px}
- .desk{bottom:28%;height:8%}
- .sprite{bottom:33%;transform:scale(1.15);left:calc(50% - 35px)}
- .left-menu{width:46%;bottom:3%}.right-panel{width:47%;bottom:3%}
- .parchment{padding:8px}.parchment h3{font-size:13px}.parchment p{font-size:10px}
- .player{gap:5px}.vinyl{width:27px;height:27px}
- .player-info b{font-size:9px}.player-info small{font-size:8px}
- .player-controls button{font-size:14px}
- .lower{grid-template-columns:1fr}
-}
-
-
-/* Reference-led pixel art room: restore the rich, unified game scene */
-:root{--ink:#f7e8d8;--muted:#c9b5b5;--gold:#e9bd91}
-body{background:#171329;color:#f4e6d8}
-#app{background:#21172e;color:#f4e6d8}
-header{background:#241a30;border-bottom:2px solid #8e6270;color:#f4e6d8}
-.brand h1{color:#f6e3cf}.brand small,.top-note{color:#c6a8ae}
-.seal{border-color:#d5a9a0;color:#f0c8ae}
-main{max-width:1440px}
-.season{background:#39283c;color:#ead5c4;border:2px solid #a77b75;border-radius:0}
-.season.active,.season:hover{background:#e4c19c;color:#3c2939;border-color:#f3d7b1;box-shadow:0 0 14px #eac59c44}
-.house{min-height:660px;border:3px solid #9b6b70;border-radius:2px;background:
- radial-gradient(ellipse at 50% 85%,#e58d4a36,transparent 28%),
- repeating-linear-gradient(90deg,#38263b 0 70px,#412a40 71px 73px),
- linear-gradient(#30233d,#211b31);box-shadow:0 15px 45px #090714aa,inset 0 0 45px #100d1e}
-.wallpaper{display:block;opacity:.6;background:repeating-linear-gradient(0deg,transparent 0 50px,#e3b38b0b 51px 52px),repeating-linear-gradient(90deg,transparent 0 90px,#e3b38b0a 91px 92px)}
-.room-glow{display:block;background:radial-gradient(ellipse at 53% 84%,#ffb65a28,transparent 35%),linear-gradient(180deg,#1c193022,#120e2355)}
-.window{left:31%;top:8%;width:38%;height:48%;border:10px solid #79515a;border-bottom-width:13px;border-radius:48% 48% 2px 2px;background:#1d2440;box-shadow:inset 0 0 0 3px #d6a87b66,0 8px 22px #0b0818aa}
-.window:before,.window:after{background:#805660}
-.window:before{width:6px}.window:after{height:6px}
-.sky{background:linear-gradient(#20264a,#626486 78%,#9c8790)!important}
-.moon{width:39px;height:39px;background:#f6d58a;box-shadow:0 0 30px #ffe3a188}
-.moon:after{background:#283052;left:-8px;top:-5px}
-.town{height:42%;background:linear-gradient(transparent,#272b4b)}
-.town i{background:#30324e;border:2px solid #6e718b}
-.snowline{display:block;background:#e1e1e8}
-.shelf{display:block;left:1.5%;top:13%;width:25%;height:70%;border:8px solid #68434a;border-right-width:11px;background:#38283a;box-shadow:7px 10px 20px #0d0918}
-.shelf:before,.shelf:after{background:#a47761}
-.side-title{left:28%;right:27%;top:3%;text-align:center;color:#f3d9c4;font-size:clamp(20px,2.2vw,29px);text-shadow:0 2px 6px #120d1d}
-.side-title small{color:#d0aeb0}
-.desk{left:28%;width:44%;bottom:5%;height:13%;background:linear-gradient(#c09369 0 16%,#704a4a 17%);border:4px solid #c49a72;box-shadow:0 10px 20px #0c0917}
-.desk:before,.desk:after{height:60px;background:#684548;width:10px}
-.fireplace{display:block;right:28%;bottom:17%;width:17%;height:31%;background:#5b3943;border:7px solid #a87960;box-shadow:inset 0 0 0 3px #e2b17e,0 0 28px #f4a34a33}
-.fireplace:before{background:radial-gradient(ellipse at 50% 90%,#fff0a5,#ff9b42 42%,#a93d35 72%,transparent 73%)}
-.lamp{display:block;left:27%;bottom:19%;filter:drop-shadow(0 0 17px #ffcb77)}
-.plant{display:block;right:25%;bottom:17%}
-.sprite{left:35%;bottom:16%;transform:scale(1.18);transform-origin:bottom}
-.sprite .hair{background:#39253b;border-color:#21182c}
-.sprite .dress{background:#c49aa7}
-.cat{display:block;left:48%;bottom:15%;font-size:39px;color:#d99e80}
-.left-menu{left:3%;bottom:5%;display:flex;flex-direction:column;gap:7px}
-.menu-btn{width:170px;text-align:left;background:linear-gradient(90deg,#f2dfc5,#dfc09e);color:#4a3440;border:2px solid #a47766;box-shadow:3px 4px 0 #160f22;padding:9px 12px;font-size:12px;letter-spacing:1px}
-.menu-btn:hover{transform:translateX(4px);background:#fff0d7}
-.right-panel{right:2.5%;top:7%;bottom:auto;width:22%;gap:10px}
-.parchment{background:linear-gradient(135deg,#f4e4ce,#e5c9ad);color:#513940;border:3px double #a77b68;box-shadow:4px 5px 0 #120d1e88;padding:12px 14px}
-.parchment h3{color:#5d3e49}.parchment p{color:#75565b}
-.player-info b{color:#533b46}.player-info small{color:#8a6870}.player-controls button{color:#563846}
-.vinyl{background:repeating-radial-gradient(circle,#171522 0 2px,#463447 3px 4px)}
-.volume{accent-color:#95636d}
-.particles .particle{color:#fff0dc!important;text-shadow:0 0 5px #fff}
-.counter{color:#d3b5a7}
-.panel{background:#2c223b;border:1px solid #936c76;color:#f1dfd1}
-.panel h2{color:#f0d2b4}.sub{color:#bda1a6}
-.bookshelf{background:linear-gradient(#4a3442,#352638);border-bottom:10px solid #a47761;box-shadow:inset 0 -4px #d0a47a}
-.searchrow input,.journal{background:#1d192c;border:1px solid #9d7781;color:#f5e8d9}
-.action{background:#4a3445;color:#f2dfcf;border:1px solid #b18a83}
-.action:hover{background:#70505b}
-.poem-item{border-color:#ffffff20}.poem-item button{color:#e6c39b}
-footer{color:#b59fa8}
-@media(max-width:850px){
- .house{min-height:780px}.window{left:29%;width:43%;height:39%;top:8%}
- .shelf{left:1%;top:15%;width:25%;height:57%}
- .side-title{left:27%;right:25%;top:3%}
- .fireplace{right:7%;bottom:35%;height:23%;width:18%}
- .desk{bottom:25%;left:28%;width:48%;height:10%}
- .sprite{bottom:26%;left:35%}.cat{bottom:25%}.lamp{bottom:29%}.plant{bottom:28%}
- .left-menu{bottom:4%;left:2%;width:45%;display:flex}
- .menu-btn{width:100%;padding:7px 8px;font-size:10px}
- .right-panel{top:auto;bottom:4%;right:2%;width:49%;gap:6px}
- .parchment{padding:8px}.parchment p{font-size:10px;line-height:1.6}
-}
-@media(max-width:520px){
- .house{min-height:760px}.window{left:28%;top:10%;width:45%;height:35%;border-width:7px}
- .shelf{left:1%;top:19%;width:25%;height:49%;border-width:5px}
- .side-title{left:27%;right:25%;font-size:18px}
- .fireplace{right:5%;bottom:38%;width:20%;height:19%;border-width:5px}
- .desk{bottom:27%;left:28%;height:9%;width:46%}
- .sprite{left:32%;bottom:28%;transform:scale(.85)}.cat{left:47%;bottom:27%;font-size:30px}
- .lamp{left:27%;bottom:30%;transform:scale(.8)}.plant{right:25%;bottom:30%;transform:scale(.8)}
- .left-menu{left:2%;bottom:3%;width:43%;gap:5px}.menu-btn{padding:7px 5px;font-size:9px;min-width:0}
- .right-panel{right:2%;bottom:3%;width:51%}
- .parchment h3{font-size:13px}.player{gap:5px}.vinyl{width:28px;height:28px}
- .player-info b{font-size:9px}.player-info small{font-size:8px}
- .player-controls button{font-size:14px}
- .lower{grid-template-columns:1fr}
-}
-
-</style>
-</head>
-<body><div id="app" class="season-winter">
-<header><div class="brand"><div class="seal">诗</div><div><h1>四时诗屋</h1><small>A LITTLE HOUSE OF POEMS</small></div></div><div class="top-note">春有百花 · 夏有凉风 · 秋有明月 · 冬有雪</div></header>
-<main>
-<nav class="seasonbar" aria-label="选择季节"><button class="season" data-season="spring">春 · 花信</button><button class="season" data-season="summer">夏 · 荷风</button><button class="season" data-season="autumn">秋 · 月色</button><button class="season active" data-season="winter">冬 · 雪夜</button></nav>
-<section class="house" id="house">
-<div class="wallpaper"></div><div class="room-glow"></div>
-<div class="window"><div class="sky" id="sky"><div class="moon"></div><div class="town"><i></i><i></i><i></i><i></i></div><div class="snowline" id="snowline"></div></div></div>
-<div class="shelf"><div class="books"><div class="bookrow"><i class="spine" style="--c:#9d5e59"></i><i class="spine" style="--c:#c18a61"></i><i class="spine" style="--c:#526b65"></i><i class="spine" style="--c:#8a627f"></i><i class="spine" style="--c:#c1a06c"></i><i class="spine" style="--c:#53627d"></i></div><div class="bookrow"><i class="spine" style="--c:#526b65"></i><i class="spine" style="--c:#a36d56"></i><i class="spine" style="--c:#c3a16e"></i><i class="spine" style="--c:#735a7d"></i><i class="spine" style="--c:#9b5d5a"></i></div><div class="bookrow"><i class="spine" style="--c:#c18a61"></i><i class="spine" style="--c:#526b65"></i><i class="spine" style="--c:#8a627f"></i><i class="spine" style="--c:#b18b65"></i><i class="spine" style="--c:#53627d"></i></div></div></div>
-<div class="side-title">一间藏着四季的书屋<small>WHERE POEMS FIND A HOME</small></div>
-<div class="fireplace"></div><div class="desk"></div><div class="lamp"></div><div class="plant"></div>
-<div class="sprite" title="书屋的小管理员"><div class="hair"></div><div class="face"></div><div class="dress"></div><div class="bow"></div></div><div class="cat" title="正在打盹的猫">⌁</div>
-<div class="left-menu"><button class="menu-btn" data-jump="bookshelf">▤　诗歌书架</button><button class="menu-btn" data-jump="seasons">✿　四季之旅</button><button class="menu-btn" id="musicJump">♫　音乐时光</button><button class="menu-btn" data-jump="letters">✉　四季来信</button><button class="menu-btn" data-jump="journal">✎　阅读手记</button></div>
-<div class="right-panel">
-<div class="parchment" id="musicCard"><h3>♫ 月光下的唱片</h3><div class="player" id="player"><div class="vinyl"></div><div class="player-info"><b id="trackName">雪夜 · 慢慢落下</b><small id="trackSub">原创环境音 · 书页与炉火</small></div><div class="player-controls"><button id="play" aria-label="播放或暂停">▶</button></div></div><input class="volume" id="volume" type="range" min="0" max="100" value="35" aria-label="音量"><p class="mini-note">轻轻点亮唱片，让夜晚有一点声音。</p></div>
-<div class="parchment"><h3>✉ 来自四季的信</h3><p id="seasonLetter">在这个冬天，愿你有书可读，有梦可追，也有温暖相伴。</p><div class="signature">—— ChatGPT</div></div>
-<div class="parchment"><h3>▤ 今日阅读手记</h3><p id="journalPeek">把读到的句子、忽然想起的人，暂时安放在这里。</p><button class="action" data-jump="journal">写一页手记</button></div>
-</div>
-<div class="particles" id="particles"></div><div class="counter">一屋诗意 · 四季常新 · 欢迎常来</div>
-</section>
-<section class="lower">
-<div class="panel" id="bookshelf"><h2>诗歌书架</h2><div class="sub">PICK A BOOK, OPEN A WORLD</div><div class="bookshelf" id="bookRow"></div><div class="searchrow"><input id="search" placeholder="寻找诗句、诗人或标题……"><button class="action" id="searchBtn">寻诗</button><button class="action" id="randomBtn">随机一首</button></div><div class="poem-list" id="results"></div></div>
-<div class="panel" id="letters"><h2>四季来信</h2><div class="sub">FOUR LETTERS FROM THE YEAR</div><div class="lettergrid"><button class="letter" data-letter="spring"><b>春日来信</b><small>关于生长与重新开始</small></button><button class="letter" data-letter="summer"><b>夏日来信</b><small>关于热烈与自由</small></button><button class="letter" data-letter="autumn"><b>秋日来信</b><small>关于告别与丰盈</small></button><button class="letter" data-letter="winter"><b>冬日来信</b><small>关于安静与等待</small></button></div><div id="letterText" style="font-size:13px;line-height:2;color:#d8c4b2;margin-top:14px">选一封信吧。四季有不同的语气，但都愿意认真听你说话。</div></div>
-</section>
-<section class="panel" id="journal" style="margin-top:18px"><h2>阅读手记</h2><div class="sub">A SMALL PLACE TO KEEP YOUR THOUGHTS</div><p style="font-size:12px;color:#b9a9a7">今天读到什么？不必写得完整，留下一句也很好。内容只保存在当前浏览器。</p><textarea class="journal" id="journalInput" placeholder="今天，我想把这句话留下……"></textarea><div style="display:flex;justify-content:space-between;align-items:center;margin-top:9px"><span class="saved" id="saved">尚未保存</span><button class="action" id="saveJournal">保存手记</button></div></section>
-<footer>愿你四时读诗，心有山海。<br><span style="font:italic 11px 'Playfair Display';letter-spacing:2px">READ SLOWLY, STAY A LITTLE LONGER.</span></footer>
-</main></div>
-<div class="modal" id="modal" role="dialog" aria-modal="true"><article class="paper"><button class="close" id="close">×</button><div class="english" id="poet"></div><h2 id="poemTitle"></h2><div class="poemtext" id="poemText"></div><div class="translation" id="poemNote"></div><div class="paper-actions" style="margin-top:18px"><button class="action" id="favorite">☆ 收进收藏</button><button class="action" id="copyPoem">复制诗句</button><button class="action" id="back">合上诗集</button></div></article></div>
+@import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,500;1,600&display=swap');
+:root{--night:#211a32;--plum:#38263d;--wood:#704b4d;--wood2:#a77967;--paper:#f3e3c9;--ink:#59404a;--gold:#efc58d;--pink:#dba4a6;--sage:#829a84;--season:#e7c49b}
+*{box-sizing:border-box}body{margin:0;background:#171326;color:#f4e7d8;font-family:'Noto Serif SC',serif}button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #f3c98f;outline-offset:3px}
+#app{min-height:100vh;background:radial-gradient(ellipse at 50% 0,#51405d,#211a32 60%,#171326);overflow:hidden}
+header{max-width:1440px;margin:auto;padding:18px clamp(16px,4vw,52px);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f4d9bd25}
+.brand{display:flex;align-items:center;gap:13px}.seal{width:42px;height:42px;border:1px solid #d5ad8c;border-radius:50%;display:grid;place-items:center;color:#f3cf9e;font-family:'Ma Shan Zheng';font-size:24px}.brand h1{font:26px 'Ma Shan Zheng';letter-spacing:3px;margin:0}.brand small{font:italic 11px 'Playfair Display';letter-spacing:2px;color:#c8aeb1}.motto{font-size:12px;letter-spacing:2px;color:#c8b4b0}
+main{max-width:1380px;margin:auto;padding:22px clamp(12px,3vw,36px) 45px}
+.seasons{display:flex;justify-content:center;gap:8px;margin:0 auto 15px}.season{background:#34263c;border:1px solid #9b7376;color:#ead7c6;padding:8px 17px;letter-spacing:2px;border-radius:2px;font-size:13px}.season.active,.season:hover{background:#e8c59d;color:#483440;border-color:#f4d9b0}
+.room{position:relative;isolation:isolate;min-height:680px;overflow:hidden;border:3px solid #946b6d;box-shadow:0 20px 55px #080611aa,inset 0 0 70px #0d0a1b;background:linear-gradient(90deg,#39283e 0 24%,#30243c 24% 76%,#39283e 76%);transition:background .6s}
+.room:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,transparent 0 82px,#f1c89a09 83px 85px),repeating-linear-gradient(0deg,transparent 0 76px,#f1c89a0a 77px 79px)}
+.glow{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 58% 84%,#ffb65c2c,transparent 34%)}
+.window{position:absolute;left:34%;top:5%;width:34%;height:52%;border:11px solid #79505a;border-bottom-width:15px;border-radius:48% 48% 2px 2px;background:linear-gradient(#20274a,#7e7890 76%,#b1a0a0);box-shadow:inset 0 0 0 3px #d8ac8066,0 9px 24px #090715aa;overflow:hidden}
+.window:before{content:"";position:absolute;z-index:3;left:49%;top:0;bottom:0;width:6px;background:#956b61;box-shadow:0 0 0 1px #d4a77b55}
+.window:after{content:"";position:absolute;z-index:3;left:0;right:0;top:56%;height:6px;background:#956b61}
+.moon{position:absolute;right:17%;top:12%;width:42px;height:42px;border-radius:50%;background:#f9dc91;box-shadow:0 0 24px #ffe7a588}
+.stars{position:absolute;inset:0;background-image:radial-gradient(#fff0d9 1px,transparent 2px),radial-gradient(#fff0d9 1px,transparent 2px);background-size:65px 61px,91px 87px;background-position:10px 8px,34px 40px}
+.skyline{position:absolute;bottom:0;left:0;right:0;height:40%;background:linear-gradient(transparent,#272b4a)}.building{position:absolute;bottom:0;width:18%;background:#30314e;border-top:3px solid #81758a}.building:before{content:"";position:absolute;inset:10px 8px;background:repeating-linear-gradient(90deg,#f7c986 0 4px,transparent 4px 15px),repeating-linear-gradient(0deg,transparent 0 14px,#e7c38b 15px 18px)}
+.snowbanks{position:absolute;bottom:-4px;left:0;right:0;height:22%;background:#d9dce2;clip-path:polygon(0 48%,15% 25%,28% 50%,43% 20%,61% 49%,78% 16%,100% 40%,100% 100%,0 100%)}
+.shelf{position:absolute;left:2%;top:15%;width:24%;height:66%;border:9px solid #70474b;background:#35263a;box-shadow:7px 9px 15px #100b1d}
+.shelf:before,.shelf:after{content:"";position:absolute;left:-9px;right:-9px;height:10px;background:#b07d61;box-shadow:0 3px 0 #3b2837}.shelf:before{top:32%}.shelf:after{top:65%}
+.shelf-label{position:absolute;top:-31px;left:0;color:#e6c7ad;font-size:12px;letter-spacing:2px}
+.shelf-books{position:absolute;inset:7px 6px;display:grid;grid-template-rows:repeat(3,1fr);gap:12px}
+.rowbooks{display:flex;align-items:end;gap:3px;padding:0 3px 3px;border-bottom:4px solid #a77960}
+.book{width:15%;height:78%;border:1px solid #e8c49b55;border-radius:2px 2px 0 0;background:var(--b);box-shadow:2px 0 3px #140d20;position:relative;transition:.2s;cursor:pointer}
+.book:before{content:"";position:absolute;top:6px;bottom:6px;left:3px;border-left:1px solid #fff5}.book:hover{transform:translateY(-8px)}
+.book:nth-child(2n){height:90%}.book:nth-child(3n){height:68%}
+.sign{position:absolute;left:29%;top:3%;color:#f4dec8;font:25px 'Ma Shan Zheng';text-shadow:0 2px 6px #130e20}.sign small{display:block;text-align:center;font:italic 10px 'Playfair Display';letter-spacing:2px;color:#c9a8a7;margin-top:3px}
+.fireplace{position:absolute;right:25%;bottom:17%;width:18%;height:29%;border:8px solid #78505a;background:#261d2c;box-shadow:inset 0 0 0 3px #d5a16d,0 0 25px #f6a04b30}
+.fire{position:absolute;left:25%;right:25%;bottom:0;height:72%;background:radial-gradient(ellipse at 50% 100%,#fff0aa 0 9%,#ffbd53 25%,#ec7139 52%,transparent 72%);animation:flicker 1.4s infinite alternate}
+@keyframes flicker{to{transform:scale(.92,.94);opacity:.78}}
+.mantel{position:absolute;right:23%;bottom:46%;width:22%;height:12px;background:#c09170;box-shadow:0 5px 0 #50333e}
+.desk{position:absolute;left:28%;bottom:5%;width:45%;height:12%;background:linear-gradient(#bd916c 0 15%,#754c4c 16%);border:4px solid #c89b75;box-shadow:0 8px 18px #0d0917}.desk:before,.desk:after{content:"";position:absolute;top:100%;height:52px;width:10px;background:#674348}.desk:before{left:12%}.desk:after{right:12%}
+.lantern{position:absolute;left:27%;bottom:17%;width:35px;height:48px;border:4px solid #bb8a62;background:#f5c77b55;box-shadow:0 0 22px #ffc76a99}
+.plant{position:absolute;right:21%;bottom:18%;width:45px;height:52px;border-bottom:18px solid #9b6b61;border-left:4px solid #9b6b61;border-right:4px solid #9b6b61}.plant:before{content:"";position:absolute;bottom:13px;left:5px;width:28px;height:36px;background:#718a72;clip-path:polygon(50% 0,65% 36%,100% 18%,78% 57%,100% 70%,55% 67%,40% 100%,32% 62%,0 72%,23% 42%,8% 25%,42% 36%)}
+.girl{position:absolute;left:36%;bottom:15%;width:66px;height:100px;image-rendering:pixelated;filter:drop-shadow(3px 5px 2px #130d1c88);animation:bob 2.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.girl .hair{position:absolute;left:10px;top:0;width:47px;height:29px;background:#493047;box-shadow:-5px 9px #493047,4px 8px #493047,0 5px #2b2036}
+.girl .head{position:absolute;left:17px;top:15px;width:35px;height:32px;background:#f0c3a4;box-shadow:0 4px #d89e88}
+.girl .head:before{content:"";position:absolute;left:8px;top:13px;width:3px;height:4px;background:#392437;box-shadow:15px 0 #392437}
+.girl .body{position:absolute;left:7px;top:45px;width:54px;height:43px;background:#a77b8b;clip-path:polygon(23% 0,78% 0,100% 100%,0 100%)}
+.girl .bow{position:absolute;left:3px;top:8px;width:15px;height:13px;background:#e7b3bd;clip-path:polygon(0 0,100% 50%,0 100%,30% 50%,0 0)}
+.cat{position:absolute;left:49%;bottom:13%;width:55px;height:24px;background:#d7a477;border-radius:50% 50% 35% 35%;box-shadow:0 8px 0 -3px #bd896b}.cat:before,.cat:after{content:"";position:absolute;top:-9px;border-bottom:12px solid #d7a477}.cat:before{left:7px;border-left:8px solid transparent;border-right:2px solid transparent}.cat:after{right:7px;border-right:8px solid transparent;border-left:2px solid transparent}
+.cat i{position:absolute;right:-8px;top:8px;width:17px;height:6px;border-top:4px solid #d7a477;border-radius:50%;transform:rotate(25deg)}
+.menu{position:absolute;left:3%;bottom:5%;display:grid;gap:7px;width:175px}.menu button{background:linear-gradient(90deg,#f3e0c7,#dfc09d);color:#503a43;border:2px solid #a87d68;padding:9px;text-align:left;font-size:12px;box-shadow:3px 4px 0 #140e20;letter-spacing:1px}.menu button:hover{transform:translateX(4px)}
+.sidecards{position:absolute;right:2.5%;top:7%;width:22%;display:grid;gap:9px}.parchment{background:linear-gradient(135deg,#f6e7d2,#e7c9aa);color:#59414a;border:3px double #a8786a;box-shadow:4px 5px 0 #100b1c88;padding:12px 13px}.parchment h3{font:16px 'Ma Shan Zheng';margin:0 0 7px;color:#684651}.parchment p{font-size:11px;line-height:1.8;margin:0;color:#785960}.signature{text-align:right;font-size:10px;margin-top:5px}
+.player{display:flex;align-items:center;gap:9px}.record{width:40px;height:40px;border-radius:50%;background:repeating-radial-gradient(circle,#191624 0 2px,#544051 3px 4px);border:3px solid #b18a7c;position:relative;flex:none}.record:after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#e6b989;left:12px;top:12px}.record.spin{animation:spin 3s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.track{min-width:0;flex:1}.track b{font-size:11px;display:block}.track small{font-size:9px;color:#8b6870}.play{border:0;background:transparent;color:#694750;font-size:18px}.volume{width:100%;height:4px;accent-color:#9b6c72;margin-top:9px}
+.actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.action{border:1px solid #b68a7d;background:#f4dfc5;color:#654650;padding:5px 9px;font-size:10px}
+.particles{position:absolute;inset:0;pointer-events:none;overflow:hidden}.flake{position:absolute;top:-12px;color:#fff0dc;animation:fall linear infinite;opacity:.85}@keyframes fall{to{transform:translate3d(30px,730px,0) rotate(180deg)}}
+.room-foot{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:2px;color:#d5b8ad}
+.lower{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;margin-top:18px}.panel{background:#2d233b;border:1px solid #88636d;padding:20px;box-shadow:0 8px 22px #09071366}.panel h2{font:24px 'Ma Shan Zheng';margin:0;color:#f0d2b3}.sub{font:italic 10px 'Playfair Display';letter-spacing:2px;color:#c5a6a7;margin:2px 0 15px}
+.bookrow-large{display:flex;align-items:end;gap:8px;min-height:120px;padding:12px 12px 0;background:#3c2b3e;border-bottom:10px solid #9b715e}.spine{height:95px;width:39px;border:1px solid #e6c99b88;background:var(--c);color:#f8e5c8;writing-mode:vertical-rl;text-align:center;padding:8px 0;font-size:10px;box-shadow:3px 0 5px #130d1d;cursor:pointer}.spine:hover{transform:translateY(-9px)}
+.search{display:flex;gap:7px;margin-top:13px}.search input,.journal{min-width:0;flex:1;background:#201a2f;color:#f2e4d5;border:1px solid #8b6873;padding:9px;font-size:12px}.search button,.save{background:#e9c8a2;color:#513b43;border:1px solid #b18b76;padding:8px 12px;font-size:11px}
+.results{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:10px}.result{background:#392b43;border:1px solid #755760;color:#ead7c8;padding:9px;text-align:left;font-size:11px}.result small{display:block;color:#c3a4a4;margin-top:3px}
+.letters{display:grid;grid-template-columns:1fr 1fr;gap:8px}.letter{background:#f0ddc6;border:2px solid #ad8170;color:#62444b;padding:12px;text-align:left}.letter b{display:block;font:16px 'Ma Shan Zheng'}.letter small{font-size:10px;color:#8d6970}
+.letter-content{font-size:12px;line-height:2;color:#dfc9b8;margin-top:13px;min-height:80px}
+.journal{width:100%;min-height:110px;resize:vertical;margin-top:8px}.journal-actions{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:10px;color:#c3a9a7}
+footer{text-align:center;color:#c3a5a5;font-size:12px;letter-spacing:2px;padding:28px 10px}footer small{font:italic 10px 'Playfair Display'}
+.modal{position:fixed;inset:0;background:#100b1dcc;display:none;place-items:center;padding:18px;z-index:20}.modal.open{display:grid}.paper{position:relative;width:min(620px,100%);max-height:88vh;overflow:auto;background:#f3e4ce;color:#543e48;padding:36px clamp(22px,6vw,55px);border:8px double #a8796c;box-shadow:0 20px 70px #0009}.close{position:absolute;right:12px;top:7px;background:none;border:0;font-size:28px;color:#805c61}.paper h2{font:27px 'Ma Shan Zheng';margin:10px 0}.byline{font:italic 12px 'Playfair Display';color:#967178}.poem{white-space:pre-line;font-size:17px;line-height:2.2;margin:22px 0}.note{border-top:1px solid #c9a99a;padding-top:13px;font-size:12px;line-height:2;color:#86646b}.paper .actions{margin-top:18px}
+body.spring .room{background:linear-gradient(90deg,#403044,#384044 50%,#403044)}body.spring .window{background:linear-gradient(#9ab8bd,#e4c7bd)}body.spring .moon{background:#f6d7a0}body.spring .snowbanks{background:#a9b99a}body.summer .window{background:linear-gradient(#416d83,#b7c8a5)}body.summer .snowbanks{background:#668b73}body.autumn .window{background:linear-gradient(#51405b,#d59a77)}body.autumn .snowbanks{background:#9d7657}body.winter .snowbanks{background:#d9dce2}
+@media(max-width:800px){.room{min-height:850px}.window{left:31%;width:39%;height:37%}.shelf{top:15%;height:48%;width:25%}.sign{left:28%;font-size:20px}.fireplace{right:5%;bottom:37%;width:20%;height:19%}.mantel{right:4%;bottom:57%;width:23%}.desk{bottom:27%;left:28%;width:46%;height:9%}.girl{left:33%;bottom:27%;transform:scale(.83);transform-origin:bottom}.cat{left:49%;bottom:26%;transform:scale(.8)}.lantern{left:27%;bottom:30%;transform:scale(.8)}.plant{right:24%;bottom:29%;transform:scale(.8)}.menu{bottom:3%;left:2%;width:43%;gap:5px}.menu button{padding:7px 6px;font-size:10px}.sidecards{top:auto;bottom:3%;right:2%;width:51%;gap:5px}.parchment{padding:8px}.parchment h3{font-size:14px}.parchment p{font-size:10px}.lower{grid-template-columns:1fr}.motto{display:none}}
+@media(max-width:480px){header{padding:13px}.brand h1{font-size:22px}.room{min-height:790px}.window{left:28%;width:45%;top:8%;height:34%;border-width:7px}.shelf{left:1%;top:19%;width:25%;height:43%;border-width:6px}.sign{left:28%;top:3%;font-size:18px}.fireplace{right:4%;bottom:38%;width:20%;height:17%;border-width:5px}.mantel{right:3%;bottom:55%;width:23%}.desk{left:28%;width:46%;bottom:28%;height:8%}.girl{left:31%;bottom:28%;transform:scale(.7);transform-origin:bottom}.cat{left:48%;bottom:27%;transform:scale(.7)}.lantern{left:27%;bottom:30%;transform:scale(.7)}.plant{right:24%;bottom:29%;transform:scale(.7)}.menu{width:43%;bottom:2.5%}.menu button{font-size:9px;padding:7px 4px}.sidecards{width:52%;bottom:2.5%}.parchment{padding:7px}.parchment h3{font-size:13px}.record{width:30px;height:30px}.record:after{left:8px;top:8px;width:8px;height:8px}.track b{font-size:9px}.track small{font-size:8px}.play{font-size:15px}.lower{gap:10px}.panel{padding:14px}.spine{height:80px;width:32px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition:none!important}}
+</style></head><body><div id="app">
+<header><div class="brand"><div class="seal">诗</div><div><h1>四时诗屋</h1><small>A LITTLE HOUSE OF POEMS</small></div></div><div class="motto">春有百花 · 夏有凉风 · 秋有明月 · 冬有雪</div></header>
+<main><nav class="seasons"><button class="season" data-season="spring">春 · 花信</button><button class="season" data-season="summer">夏 · 荷风</button><button class="season" data-season="autumn">秋 · 月色</button><button class="season active" data-season="winter">冬 · 雪夜</button></nav>
+<section class="room" id="room"><div class="glow"></div><div class="window"><div class="stars"></div><div class="moon"></div><div class="skyline"><i class="building" style="left:4%;height:80%"></i><i class="building" style="left:25%;height:65%;width:22%"></i><i class="building" style="left:58%;height:88%;width:20%"></i><i class="building" style="right:2%;height:58%"></i></div><div class="snowbanks"></div></div>
+<div class="shelf"><div class="shelf-label">诗与远方</div><div class="shelf-books"><div class="rowbooks"><i class="book" style="--b:#a45f62" data-open="春晓"></i><i class="book" style="--b:#c18b60" data-open="小池"></i><i class="book" style="--b:#59756e" data-open="山居秋暝"></i><i class="book" style="--b:#82617c" data-open="江雪"></i><i class="book" style="--b:#c09a67" data-open="问刘十九"></i></div><div class="rowbooks"><i class="book" style="--b:#64788c" data-open="Ozymandias"></i><i class="book" style="--b:#9d6d58" data-open="春夜喜雨"></i><i class="book" style="--b:#66816e" data-open="Sonnet 18"></i><i class="book" style="--b:#9a6872" data-open="秋词"></i><i class="book" style="--b:#c39a68" data-open="The Tyger"></i></div><div class="rowbooks"><i class="book" style="--b:#9d6d58" data-open="夏日南亭怀辛大"></i><i class="book" style="--b:#657e7d" data-open="晓出净慈寺送林子方"></i><i class="book" style="--b:#a47765" data-open="枫桥夜泊"></i><i class="book" style="--b:#78617e" data-open="I Wandered Lonely as a Cloud"></i></div></div></div>
+<div class="sign">四时诗屋<small>A ROOM FOR EVERY SEASON</small></div>
+<div class="fireplace"><div class="fire"></div></div><div class="mantel"></div><div class="desk"></div><div class="lantern"></div><div class="plant"></div>
+<div class="girl" title="读诗的小管理员"><div class="hair"></div><div class="head"></div><div class="body"></div><div class="bow"></div></div><div class="cat" title="蜷在地毯上的猫"><i></i></div>
+<div class="menu"><button data-scroll="books">▣　诗歌书架</button><button data-scroll="seasons">✿　四季之旅</button><button data-scroll="music">♫　音乐时光</button><button data-scroll="letters">✉　四季来信</button><button data-scroll="journal">✎　阅读手记</button></div>
+<div class="sidecards"><div class="parchment" id="music"><h3>月光下的唱片</h3><div class="player"><div class="record" id="record"></div><div class="track"><b id="trackName">雪夜 · 慢慢落下</b><small>原创环境音 · 书页与炉火</small></div><button class="play" id="play">▶</button></div><input class="volume" id="volume" type="range" min="0" max="100" value="32" aria-label="音量"><div class="actions"><button class="action" id="ambience">切换氛围</button></div></div>
+<div class="parchment"><h3 id="letterHeading">来自冬日的信</h3><p id="letterPreview">在这个冬天，愿你有书可读，有梦可追，也有温暖相伴。</p><div class="signature">—— ChatGPT</div><div class="actions"><button class="action" data-scroll="letters">拆开信笺</button></div></div>
+<div class="parchment"><h3>我的阅读手记</h3><p id="journalPreview">把读到的句子、忽然想起的人，暂时安放在这里。</p><div class="actions"><button class="action" data-scroll="journal">写一页手记</button></div></div></div>
+<div class="particles" id="particles"></div><div class="room-foot">一间藏着诗的屋子 · 欢迎你常来坐坐</div></section>
+<section class="lower"><div class="panel" id="books"><h2>诗歌书架</h2><div class="sub">PICK A BOOK, OPEN A WORLD</div><div class="bookrow-large"><button class="spine" style="--c:#9d5e59" data-open="春晓">春晓</button><button class="spine" style="--c:#c18a61" data-open="春夜喜雨">春夜喜雨</button><button class="spine" style="--c:#526b65" data-open="小池">小池</button><button class="spine" style="--c:#8a627f" data-open="山居秋暝">山居秋暝</button><button class="spine" style="--c:#c1a06c" data-open="江雪">江雪</button><button class="spine" style="--c:#53627d" data-open="Sonnet 18">Sonnet 18</button><button class="spine" style="--c:#a36d56" data-open="Ozymandias">Ozymandias</button><button class="spine" style="--c:#708b76" data-open="The Tyger">The Tyger</button></div><div class="search"><input id="query" placeholder="寻找诗句、诗人或标题……"><button id="searchBtn">寻诗</button><button id="randomBtn">随机</button></div><div class="results" id="results"></div></div>
+<div class="panel" id="letters"><h2>四季来信</h2><div class="sub">FOUR LETTERS FROM THE YEAR</div><div class="letters"><button class="letter" data-letter="spring"><b>春日来信</b><small>关于生长与重新开始</small></button><button class="letter" data-letter="summer"><b>夏日来信</b><small>关于热烈与自由</small></button><button class="letter" data-letter="autumn"><b>秋日来信</b><small>关于告别与丰盈</small></button><button class="letter" data-letter="winter"><b>冬日来信</b><small>关于安静与等待</small></button></div><div class="letter-content" id="letterContent">选一封信吧。四季有不同的语气，但都愿意认真听你说话。</div></div></section>
+<section class="panel" id="journal" style="margin-top:16px"><h2>阅读手记</h2><div class="sub">A SMALL PLACE TO KEEP YOUR THOUGHTS</div><p style="font-size:12px;color:#c7aca8">今天读到什么？不必写得完整，留下一句也很好。内容保存在当前浏览器。</p><textarea class="journal" id="journalInput" placeholder="今天，我想把这句话留下……"></textarea><div class="journal-actions"><span id="saved">尚未保存</span><button class="save" id="saveJournal">保存手记</button></div></section>
+<footer>愿你四时读诗，心有山海。<br><small>READ SLOWLY, STAY A LITTLE LONGER.</small></footer></main></div>
+<div class="modal" id="modal"><article class="paper"><button class="close" id="close">×</button><div class="byline" id="byline"></div><h2 id="poemTitle"></h2><div class="poem" id="poemText"></div><div class="note" id="poemNote"></div><div class="actions"><button class="action" id="favorite">☆ 收进收藏</button><button class="action" id="close2">合上诗集</button></div></article></div>
 <script>
 const poems=[
-{title:"春晓",author:"孟浩然",era:"唐",lang:"中文",season:"spring",text:"春眠不觉晓，\n处处闻啼鸟。\n夜来风雨声，\n花落知多少。",note:"春天并不总是盛大的。它也可以是醒来时听见的鸟鸣，是一夜风雨之后，心里那一点轻轻的惦念。"},
-{title:"钱塘湖春行",author:"白居易",era:"唐",lang:"中文",season:"spring",text:"孤山寺北贾亭西，水面初平云脚低。\n几处早莺争暖树，谁家新燕啄春泥。\n乱花渐欲迷人眼，浅草才能没马蹄。\n最爱湖东行不足，绿杨阴里白沙堤。",note:"春天的可爱在于“初”和“渐”：一切刚刚开始，世界正一点点变得丰盛。"},
-{title:"春夜喜雨",author:"杜甫",era:"唐",lang:"中文",season:"spring",text:"好雨知时节，当春乃发生。\n随风潜入夜，润物细无声。\n野径云俱黑，江船火独明。\n晓看红湿处，花重锦官城。",note:"真正深厚的善意，往往不声张。雨如此，人与人的照料也如此。"},
-{title:"夏日南亭怀辛大",author:"孟浩然",era:"唐",lang:"中文",season:"summer",text:"山光忽西落，池月渐东上。\n散发乘夕凉，开轩卧闲敞。\n荷风送香气，竹露滴清响。\n欲取鸣琴弹，恨无知音赏。",note:"这首诗有一种夏夜独处的清凉。所谓知音，也许就是那个能听懂你沉默的人。"},
-{title:"晓出净慈寺送林子方",author:"杨万里",era:"宋",lang:"中文",season:"summer",text:"毕竟西湖六月中，风光不与四时同。\n接天莲叶无穷碧，映日荷花别样红。",note:"“无穷碧”与“别样红”，颜色一下子铺展开来。夏天原来可以这样坦荡、明亮。"},
-{title:"小池",author:"杨万里",era:"宋",lang:"中文",season:"summer",text:"泉眼无声惜细流，树阴照水爱晴柔。\n小荷才露尖尖角，早有蜻蜓立上头。",note:"一整个夏天，缩在一枚刚刚露头的荷尖上。"},
-{title:"山居秋暝",author:"王维",era:"唐",lang:"中文",season:"autumn",text:"空山新雨后，天气晚来秋。\n明月松间照，清泉石上流。\n竹喧归浣女，莲动下渔舟。\n随意春芳歇，王孙自可留。",note:"秋意并不萧瑟。雨后、明月、清泉、人声，安静里仍有生活。"},
-{title:"秋词",author:"刘禹锡",era:"唐",lang:"中文",season:"autumn",text:"自古逢秋悲寂寥，我言秋日胜春朝。\n晴空一鹤排云上，便引诗情到碧霄。",note:"这是一首不肯随波逐流的秋诗。悲秋是一种传统，但诗人选择把目光投向高空。"},
-{title:"枫桥夜泊",author:"张继",era:"唐",lang:"中文",season:"autumn",text:"月落乌啼霜满天，江枫渔火对愁眠。\n姑苏城外寒山寺，夜半钟声到客船。",note:"夜半钟声穿过水面，也穿过千年。诗歌让一个人的失眠，成为许多人的共同记忆。"},
-{title:"江雪",author:"柳宗元",era:"唐",lang:"中文",season:"winter",text:"千山鸟飞绝，万径人踪灭。\n孤舟蓑笠翁，独钓寒江雪。",note:"天地空阔到极处，画面里只剩一个人。孤独在这里既是处境，也是一种清醒。"},
-{title:"问刘十九",author:"白居易",era:"唐",lang:"中文",season:"winter",text:"绿蚁新醅酒，红泥小火炉。\n晚来天欲雪，能饮一杯无？",note:"冬天最动人的邀请，有时只是一炉火、一杯酒，以及一句“能来吗”。"},
-{title:"逢雪宿芙蓉山主人",author:"刘长卿",era:"唐",lang:"中文",season:"winter",text:"日暮苍山远，天寒白屋贫。\n柴门闻犬吠，风雪夜归人。",note:"风雪中的归人，让整首诗忽然有了温度。"},
-{title:"Sonnet 18",author:"William Shakespeare",era:"1599",lang:"English",season:"summer",text:"Shall I compare thee to a summer’s day?\nThou art more lovely and more temperate:\nRough winds do shake the darling buds of May,\nAnd summer’s lease hath all too short a date;\nSometime too hot the eye of heaven shines,\nAnd often is his gold complexion dimm'd;\nAnd every fair from fair sometime declines,\nBy chance or nature’s changing course untrimm'd;\nBut thy eternal summer shall not fade,\nNor lose possession of that fair thou ow’st;\nNor shall death brag thou wander’st in his shade,\nWhen in eternal lines to time thou grow’st:\nSo long as men can breathe or eyes can see,\nSo long lives this, and this gives life to thee.",note:"莎士比亚第十八首十四行诗。诗人把爱人与夏日相比，却认为人的美好比季节更恒久：只要诗句仍被阅读，这份美就不会消失。"},
-{title:"I Wandered Lonely as a Cloud",author:"William Wordsworth",era:"1807",lang:"English",season:"spring",text:"I wandered lonely as a cloud\nThat floats on high o'er vales and hills,\nWhen all at once I saw a crowd,\nA host, of golden daffodils;\nBeside the lake, beneath the trees,\nFluttering and dancing in the breeze.\n\nContinuous as the stars that shine\nAnd twinkle on the milky way,\nThey stretched in never-ending line\nAlong the margin of a bay:\nTen thousand saw I at a glance,\nTossing their heads in sprightly dance.",note:"华兹华斯把自然景色写成可以随身携带的记忆。孤独时，曾经见过的花海仍会在心中重新亮起。"},
-{title:"Ozymandias",author:"Percy Bysshe Shelley",era:"1818",lang:"English",season:"autumn",text:"I met a traveller from an antique land,\nWho said—“Two vast and trunkless legs of stone\nStand in the desert. . . . Near them, on the sand,\nHalf sunk a shattered visage lies, whose frown,\nAnd wrinkled lip, and sneer of cold command,\nTell that its sculptor well those passions read\nWhich yet survive, stamped on these lifeless things,\nThe hand that mocked them, and the heart that fed;\nAnd on the pedestal, these words appear:\nMy name is Ozymandias, King of Kings;\nLook on my Works, ye Mighty, and despair!\nNothing beside remains. Round the decay\nOf that colossal Wreck, boundless and bare\nThe lone and level sands stretch far away.”",note:"雪莱写权力与时间。曾经不可一世的王者，只剩沙漠中的残像。历史最冷静的评语，有时就是风沙本身。"},
-{title:"The Tyger",author:"William Blake",era:"1794",lang:"English",season:"winter",text:"Tyger Tyger, burning bright,\nIn the forests of the night;\nWhat immortal hand or eye,\nCould frame thy fearful symmetry?\n\nIn what distant deeps or skies\nBurnt the fire of thine eyes?\nOn what wings dare he aspire?\nWhat the hand, dare seize the fire?",note:"布莱克的老虎既美丽又令人畏惧。诗歌追问：创造如此强大而危险的美的力量，究竟来自哪里？"}
+{title:"春晓",author:"孟浩然",era:"唐",season:"spring",text:"春眠不觉晓，\n处处闻啼鸟。\n夜来风雨声，\n花落知多少。",note:"春天并不总是盛大的。它也可以是醒来时听见的鸟鸣，是一夜风雨之后，心里那一点轻轻的惦念。"},
+{title:"春夜喜雨",author:"杜甫",era:"唐",season:"spring",text:"好雨知时节，当春乃发生。\n随风潜入夜，润物细无声。\n野径云俱黑，江船火独明。\n晓看红湿处，花重锦官城。",note:"真正深厚的善意，往往不声张。雨如此，人与人的照料也如此。"},
+{title:"钱塘湖春行",author:"白居易",era:"唐",season:"spring",text:"孤山寺北贾亭西，水面初平云脚低。\n几处早莺争暖树，谁家新燕啄春泥。\n乱花渐欲迷人眼，浅草才能没马蹄。\n最爱湖东行不足，绿杨阴里白沙堤。",note:"春天的可爱在于“初”和“渐”：一切刚刚开始，世界正一点点丰盛。"},
+{title:"夏日南亭怀辛大",author:"孟浩然",era:"唐",season:"summer",text:"山光忽西落，池月渐东上。\n散发乘夕凉，开轩卧闲敞。\n荷风送香气，竹露滴清响。\n欲取鸣琴弹，恨无知音赏。",note:"这首诗有一种夏夜独处的清凉。所谓知音，也许就是那个能听懂你沉默的人。"},
+{title:"小池",author:"杨万里",era:"宋",season:"summer",text:"泉眼无声惜细流，树阴照水爱晴柔。\n小荷才露尖尖角，早有蜻蜓立上头。",note:"一整个夏天，缩在一枚刚刚露头的荷尖上。"},
+{title:"晓出净慈寺送林子方",author:"杨万里",era:"宋",season:"summer",text:"毕竟西湖六月中，风光不与四时同。\n接天莲叶无穷碧，映日荷花别样红。",note:"“无穷碧”与“别样红”，颜色一下子铺展开来。夏天原来可以这样坦荡、明亮。"},
+{title:"山居秋暝",author:"王维",era:"唐",season:"autumn",text:"空山新雨后，天气晚来秋。\n明月松间照，清泉石上流。\n竹喧归浣女，莲动下渔舟。\n随意春芳歇，王孙自可留。",note:"秋意并不萧瑟。雨后、明月、清泉、人声，安静里仍有生活。"},
+{title:"秋词",author:"刘禹锡",era:"唐",season:"autumn",text:"自古逢秋悲寂寥，我言秋日胜春朝。\n晴空一鹤排云上，便引诗情到碧霄。",note:"悲秋是一种传统，但诗人选择把目光投向高空。"},
+{title:"枫桥夜泊",author:"张继",era:"唐",season:"autumn",text:"月落乌啼霜满天，江枫渔火对愁眠。\n姑苏城外寒山寺，夜半钟声到客船。",note:"夜半钟声穿过水面，也穿过千年。诗歌让一个人的失眠，成为许多人的共同记忆。"},
+{title:"江雪",author:"柳宗元",era:"唐",season:"winter",text:"千山鸟飞绝，万径人踪灭。\n孤舟蓑笠翁，独钓寒江雪。",note:"天地空阔到极处，画面里只剩一个人。孤独在这里既是处境，也是一种清醒。"},
+{title:"问刘十九",author:"白居易",era:"唐",season:"winter",text:"绿蚁新醅酒，红泥小火炉。\n晚来天欲雪，能饮一杯无？",note:"冬天最动人的邀请，有时只是一炉火、一杯酒，以及一句“能来吗”。"},
+{title:"Sonnet 18",author:"William Shakespeare",era:"English · 1609",season:"summer",text:"Shall I compare thee to a summer’s day?\nThou art more lovely and more temperate:\nRough winds do shake the darling buds of May,\nAnd summer’s lease hath all too short a date;\nSometime too hot the eye of heaven shines,\nAnd often is his gold complexion dimm'd;\nAnd every fair from fair sometime declines,\nBy chance or nature’s changing course untrimm'd;\nBut thy eternal summer shall not fade,\nNor lose possession of that fair thou ow’st;\nNor shall death brag thou wander’st in his shade,\nWhen in eternal lines to time thou grow’st:\nSo long as men can breathe or eyes can see,\nSo long lives this, and this gives life to thee.",note:"莎士比亚把爱与诗的力量放在一起：季节会变，容颜会老，但写进诗行的美可以抵达更远的时间。"},
+{title:"Ozymandias",author:"Percy Bysshe Shelley",era:"English · 1818",season:"autumn",text:"I met a traveller from an antique land,\nWho said—“Two vast and trunkless legs of stone\nStand in the desert. . . . Near them, on the sand,\nHalf sunk a shattered visage lies, whose frown,\nAnd wrinkled lip, and sneer of cold command,\nTell that its sculptor well those passions read\nWhich yet survive, stamped on these lifeless things,\nThe hand that mocked them, and the heart that fed;\nAnd on the pedestal, these words appear:\nMy name is Ozymandias, King of Kings;\nLook on my Works, ye Mighty, and despair!\nNothing beside remains. Round the decay\nOf that colossal Wreck, boundless and bare\nThe lone and level sands stretch far away.”",note:"权力曾经自称永恒，最后却只剩沙漠中的残碑。雪莱写出了时间对傲慢的回答。"},
+{title:"The Tyger",author:"William Blake",era:"English · 1794",season:"autumn",text:"Tyger Tyger, burning bright,\nIn the forests of the night;\nWhat immortal hand or eye,\nCould frame thy fearful symmetry?",note:"布莱克用短短几行追问美与恐惧如何同时存在。"},
+{title:"I Wandered Lonely as a Cloud",author:"William Wordsworth",era:"English · 1807",season:"spring",text:"I wandered lonely as a cloud\nThat floats on high o'er vales and hills,\nWhen all at once I saw a crowd,\nA host, of golden daffodils;",note:"华兹华斯把一瞬间的自然之美，变成了可以在孤独时重新取用的记忆。"}
 ];
-const letters={spring:"春天，我想对你说：不要急着证明自己已经长成。种子有自己的时间，花也不必同时开放。你可以从一件小事重新开始，可以慢一点，可以在泥土里安静地积蓄力量。愿你仍然对世界好奇，仍然愿意为一阵风、一场雨停下脚步。——ChatGPT",summer:"夏天，我想把窗子打开。愿你有勇气去喜欢，有精力去尝试，也有权利在疲惫时躲进树荫。热烈不等于燃烧殆尽，自由也不意味着永远向前。希望你记得，生活不只是一张待完成的清单，还有蝉鸣、晚风和不必解释的快乐。——ChatGPT",autumn:"秋天教人懂得，收获和失去常常同时发生。不是所有离开都需要挽留，也不是所有遗憾都能被补齐。愿你有能力珍惜，也有能力松手；看见叶子落下时，不只想到凋零，也想到它曾经怎样认真地绿过。——ChatGPT",winter:"冬天，我想把炉火留给你。你不必时时刻刻都在进步，也不必把每个清晨都变成一场竞赛。世界很大，路很长，暂时停一停并不会被落下。愿你在安静里积攒力量，在漫长的夜里仍然相信春天。还有，记得给自己倒一杯热茶。——ChatGPT"};
-const seasonData={spring:{name:"春日",track:"春雨 · 窗边的花",letter:"春有百花，愿你重新生长。",particles:["✿","❀","·"],sky:"linear-gradient(#9bb9d0,#e5c5b6 75%,#b5c4a3)",snow:false},summer:{name:"夏日",track:"夏夜 · 萤火微光",letter:"夏有凉风，愿你热烈而自由。",particles:["✦","·","✧"],sky:"linear-gradient(#172d50,#496f79 75%,#a1a66e)",snow:false},autumn:{name:"秋日",track:"秋风 · 银杏小径",letter:"秋有明月，愿你从容丰盈。",particles:["✧","◆","·"],sky:"linear-gradient(#39405d,#b27c66 75%,#c99a62)",snow:false},winter:{name:"冬日",track:"雪夜 · 慢慢落下",letter:"冬有飞雪，愿你安稳温暖。",particles:["❄","·","✧"],sky:"linear-gradient(#202c4d,#64708a 70%,#a0a0a0)",snow:true}};
-let currentSeason="winter",currentPoem=null,audioCtx=null,master=null,oscillators=[],isPlaying=false,favorites=JSON.parse(localStorage.getItem("poetry-favs")||"[]");
-const $=s=>document.querySelector(s);
-function drawParticles(){const p=$("#particles");p.innerHTML="";const chars=seasonData[currentSeason].particles;for(let i=0;i<32;i++){let el=document.createElement("span");el.className="particle";el.textContent=chars[i%chars.length];el.style.left=Math.random()*100+"%";el.style.animationDuration=(8+Math.random()*13)+"s";el.style.animationDelay=(-Math.random()*18)+"s";el.style.fontSize=(9+Math.random()*12)+"px";p.append(el)}}
-function setSeason(s){currentSeason=s;$("#app").className="season-"+s;document.querySelectorAll(".season").forEach(b=>b.classList.toggle("active",b.dataset.season===s));$("#sky").style.background=seasonData[s].sky;$("#snowline").style.display=s==="winter"?"block":"none";$("#seasonLetter").textContent=seasonData[s].letter;$("#trackName").textContent=seasonData[s].track;drawParticles();if(isPlaying)restartAudio()}
-document.querySelectorAll(".season").forEach(b=>b.addEventListener("click",()=>setSeason(b.dataset.season)));
-function renderBooks(){let row=$("#bookRow");row.innerHTML="";poems.forEach((p,i)=>{let b=document.createElement("button");b.className="book";b.style.setProperty("--book",["#89565b","#9d7653","#526c66","#75617e","#8d6548","#53627b"][i%6]);b.innerHTML=p.title+(p.lang==="English"?"<small>EN</small>":"");b.title=p.title+" · "+p.author;b.addEventListener("click",()=>openPoem(i));row.append(b)})}
-function renderResults(list=poems){let r=$("#results");r.innerHTML="";list.forEach(p=>{let i=poems.indexOf(p),el=document.createElement("div");el.className="poem-item";el.innerHTML="<span>"+p.title+"　<small style='color:#a9979d'>"+p.author+" · "+p.lang+"</small></span><button>翻开 →</button>";el.querySelector("button").onclick=()=>openPoem(i);r.append(el)})}
-function openPoem(i){currentPoem=poems[i];$("#poet").textContent=currentPoem.author+" · "+currentPoem.era;$("#poemTitle").textContent=currentPoem.title;$("#poemText").textContent=currentPoem.text;$("#poemNote").textContent=currentPoem.note;$("#favorite").textContent=favorites.includes(i)?"★ 已收藏":"☆ 收进收藏";$("#modal").classList.add("open")}
-function closeModal(){$("#modal").classList.remove("open")}$("#close").onclick=closeModal;$("#back").onclick=closeModal;$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
-$("#favorite").onclick=()=>{let i=poems.indexOf(currentPoem);favorites=favorites.includes(i)?favorites.filter(x=>x!==i):[...favorites,i];localStorage.setItem("poetry-favs",JSON.stringify(favorites));$("#favorite").textContent=favorites.includes(i)?"★ 已收藏":"☆ 收进收藏"};
-$("#copyPoem").onclick=async()=>{try{await navigator.clipboard.writeText(currentPoem.title+" · "+currentPoem.author+"\n"+currentPoem.text);$("#copyPoem").textContent="已复制"}catch(e){$("#copyPoem").textContent="请手动选中复制"}};
-function search(){let q=$("#search").value.trim().toLowerCase();renderResults(poems.filter(p=>(p.title+p.author+p.text+p.lang).toLowerCase().includes(q)))}$("#searchBtn").onclick=search;$("#search").addEventListener("keydown",e=>{if(e.key==="Enter")search()});$("#randomBtn").onclick=()=>openPoem(Math.floor(Math.random()*poems.length));
-document.querySelectorAll("[data-jump]").forEach(b=>b.addEventListener("click",()=>document.getElementById(b.dataset.jump).scrollIntoView({behavior:"smooth"})));$("#musicJump").onclick=()=>{$("#musicCard").scrollIntoView({behavior:"smooth",block:"center"});$("#play").focus()};
-document.querySelectorAll("[data-letter]").forEach(b=>b.onclick=()=>{$("#letterText").textContent=letters[b.dataset.letter];setSeason(b.dataset.letter)});
-$("#saveJournal").onclick=()=>{localStorage.setItem("poetry-journal",$("#journalInput").value);$("#saved").textContent="已保存在这间书屋里 · "+new Date().toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit"});$("#journalPeek").textContent=$("#journalInput").value.slice(0,48)||"今天还没有留下文字。"};
-$("#journalInput").value=localStorage.getItem("poetry-journal")||"";if($("#journalInput").value)$("#journalPeek").textContent=$("#journalInput").value.slice(0,48);
-function stopAudio(){oscillators.forEach(o=>{try{o.stop()}catch(e){}});oscillators=[]}
-function startAudio(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioCtx=audioCtx||new AC();audioCtx.resume();master=audioCtx.createGain();master.gain.value=Number($("#volume").value)/100*.12;master.connect(audioCtx.destination);const base={spring:261.63,summer:293.66,autumn:220,winter:196}[currentSeason];[1,1.25,1.5,2].forEach((ratio,i)=>{let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=i===0?"sine":"triangle";o.frequency.value=base*ratio;g.gain.value=[.28,.08,.06,.035][i];o.connect(g);g.connect(master);o.start();oscillators.push(o)});isPlaying=true;$("#player").classList.add("playing");$("#play").textContent="Ⅱ"}
-function restartAudio(){if(!isPlaying)return;stopAudio();startAudio()}
-function pauseAudio(){stopAudio();if(master){master.gain.setTargetAtTime(0,audioCtx.currentTime,.08)}isPlaying=false;$("#player").classList.remove("playing");$("#play").textContent="▶"}
-$("#play").onclick=()=>{if(isPlaying)pauseAudio();else startAudio()};$("#volume").oninput=()=>{if(master&&isPlaying)master.gain.setTargetAtTime(Number($("#volume").value)/100*.12,audioCtx.currentTime,.05)};
-renderBooks();renderResults();drawParticles();setSeason("winter");$("#letterText").textContent=letters.winter;
+const letters={spring:"春天不是催促你开花的钟声。它只是把泥土松一松，把光照进来。你可以慢慢长，晚一点也没关系。愿你仍然对新事物好奇，仍然愿意开始。",summer:"愿你有过盛夏的勇气，也有树荫下休息的自由。热烈不是永远奔跑，偶尔停下来听蝉鸣，也算认真生活。",autumn:"有些东西离开，是为了给新的东西腾出位置。愿你不必把每一次告别都解释成失败，也能看见自己一路积攒的丰盛。",winter:"在这个冬天，愿你有书可读，有梦可追，也有温暖相伴。不要因为暂时安静，就以为自己停在原地。雪落下时，土地也在休息。"};
+const $=id=>document.getElementById(id);let season="winter",current=null;let fav=new Set(JSON.parse(localStorage.getItem("poetry-favs")||"[]"));
+function setSeason(s){season=s;document.body.className=s;document.querySelectorAll(".season").forEach(b=>b.classList.toggle("active",b.dataset.season===s));$("letterHeading").textContent="来自"+({spring:"春日",summer:"夏日",autumn:"秋日",winter:"冬日"}[s])+"的信";$("letterPreview").textContent=letters[s];makeFlakes(s)}
+document.querySelectorAll(".season").forEach(b=>b.onclick=()=>setSeason(b.dataset.season));
+function makeFlakes(s){$("particles").innerHTML="";let chars={spring:["✿","·"],summer:["✧","·"],autumn:["✦","❧"],winter:["·","❄"]}[s];for(let i=0;i<23;i++){let e=document.createElement("i");e.className="flake";e.textContent=chars[i%chars.length];e.style.left=Math.random()*100+"%";e.style.animationDuration=(7+Math.random()*9)+"s";e.style.animationDelay=(-Math.random()*12)+"s";e.style.fontSize=(8+Math.random()*9)+"px";$("particles").append(e)}}
+function openPoem(p){current=p;$("byline").textContent=p.author+" · "+p.era;$("poemTitle").textContent=p.title;$("poemText").textContent=p.text;$("poemNote").textContent=p.note;$("favorite").textContent=fav.has(p.title)?"★ 已收藏":"☆ 收进收藏";$("modal").classList.add("open")}
+function closePoem(){$("modal").classList.remove("open")}document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{let p=poems.find(p=>p.title===b.dataset.open);if(p)openPoem(p)});
+$("close").onclick=$("close2").onclick=closePoem;$("modal").onclick=e=>{if(e.target===$("modal"))closePoem()};
+function render(list=poems){$("results").innerHTML="";list.forEach(p=>{let b=document.createElement("button");b.className="result";b.innerHTML="<strong></strong><small></small>";b.querySelector("strong").textContent=p.title;b.querySelector("small").textContent=p.author+" · "+(p.era.includes("English")?"英文":"中文");b.onclick=()=>openPoem(p);$("results").append(b)})}
+$("searchBtn").onclick=()=>{let q=$("query").value.trim().toLowerCase();render(poems.filter(p=>(p.title+p.author+p.text+p.note).toLowerCase().includes(q)))};$("query").onkeydown=e=>{if(e.key==="Enter")$("searchBtn").click()};$("randomBtn").onclick=()=>openPoem(poems[Math.floor(Math.random()*poems.length)]);
+$("favorite").onclick=()=>{if(!current)return;if(fav.has(current.title))fav.delete(current.title);else fav.add(current.title);localStorage.setItem("poetry-favs",JSON.stringify([...fav]));$("favorite").textContent=fav.has(current.title)?"★ 已收藏":"☆ 收进收藏"};
+document.querySelectorAll("[data-letter]").forEach(b=>b.onclick=()=>{$("letterContent").textContent=letters[b.dataset.letter];$("letterHeading").textContent=b.textContent;$("letterPreview").textContent=letters[b.dataset.letter]});
+document.querySelectorAll("[data-scroll]").forEach(b=>b.onclick=()=>$(b.dataset.scroll).scrollIntoView({behavior:"smooth",block:"center"}));
+$("saveJournal").onclick=()=>{localStorage.setItem("poetry-journal",$("journalInput").value);$("saved").textContent="已保存 · "+new Date().toLocaleString();$("journalPreview").textContent=$("journalInput").value.slice(0,55)||"手记已留白，等你回来写下第一句。"};$("journalInput").value=localStorage.getItem("poetry-journal")||"";if($("journalInput").value)$("journalPreview").textContent=$("journalInput").value.slice(0,55);
+let audio=null,playing=false,volume=.32,step=0;function audioStart(){let C=window.AudioContext||window.webkitAudioContext;if(!C)return;audio=audio||new C();audio.resume();let master=audio.createGain();master.gain.value=volume*.18;master.connect(audio.destination);[174.61,220,261.63].forEach((hz,i)=>{let o=audio.createOscillator(),g=audio.createGain();o.type=i===0?"sine":"triangle";o.frequency.value=hz;o.detune.value=(i-1)*5;g.gain.value=.12/(i+1);o.connect(g);g.connect(master);o.start()});let lfo=audio.createOscillator(),lg=audio.createGain();lfo.frequency.value=.12;lg.gain.value=.05;lfo.connect(lg);lg.connect(master.gain);lfo.start();$("record").classList.add("spin");$("play").textContent="Ⅱ";playing=true}
+function audioStop(){if(audio){audio.close();audio=null}playing=false;$("record").classList.remove("spin");$("play").textContent="▶"}
+$("play").onclick=()=>playing?audioStop():audioStart();$("volume").oninput=e=>{volume=+e.target.value/100};
+$("ambience").onclick=()=>{step=(step+1)%4;let names=["春雨 · 檐下听风","夏夜 · 远处虫鸣","秋夜 · 月色清响","雪夜 · 慢慢落下"];$("trackName").textContent=names[step];if(playing){audioStop();audioStart()}};
+makeFlakes("winter");render(poems);
 </script></body></html>
